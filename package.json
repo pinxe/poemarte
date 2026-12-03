@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-images.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:images": "node scripts/check-images.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.4",
@@ -24,5 +25,8 @@
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }
