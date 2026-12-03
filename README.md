@@ -40,13 +40,16 @@ src/
 
 ```sh
 npm run dev      # localhost:4321
-npm run build    # build de producción
+npm run build    # comprueba las imágenes y hace el build de producción
+npm run check:images  # solo la comprobación de imágenes
 npm run preview  # preview del build
 ```
 
 ## CMS
 
 Editor visual en `/keystatic` (solo dev por ahora).
+
+**Imágenes:** Keystatic solo encuentra una imagen en la ruta que deduce del campo (su carpeta y, en una colección, el slug: `/images/cms/{slug}/image.jpg`). Si pones o renombras una imagen a mano en otra ruta, el campo sale vacío en el CMS y al guardar esa entrada sale "A path was requested for deletion which does not exist". `npm run build` lo comprueba antes de cada deploy (`scripts/check-images.mjs`) y para el deploy si hay alguna mal.
 
 ## Deploy
 
